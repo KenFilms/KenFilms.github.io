@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>KenFilms – Open-Source Camera, Filmmaking &amp; Engineering Projects</title>
-  <meta name="description" content="Walk through an interactive 3D gallery of open-source projects by Ken Friedl (KenFilms): Bluetooth remotes for the Blackmagic Pocket Cinema Camera 6K, ESP32 / M5Stack firmware, a FreeCAD beam steam engine and an R2D2 ROS robot.">
+  <meta name="description" content="Walk through an interactive 3D gallery of open-source projects by Ken Friedl (KenFilms): Bluetooth remotes for the Blackmagic Pocket Cinema Camera 6K, ESP32 / M5Stack firmware, a FreeCAD beam steam engine, an R2D2 ROS robot and a self-hosted GitHub traffic dashboard.">
   <meta name="author" content="Ken Friedl">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#2f3061">
@@ -39,7 +39,8 @@
           { "@type": "ListItem", "position": 3, "name": "MagicPilot Remote Stick", "url": "https://kenfilms.github.io/MagicPilot_Remote_Stick/" },
           { "@type": "ListItem", "position": 4, "name": "MagicFocus", "url": "https://kenfilms.github.io/MagicFocus/" },
           { "@type": "ListItem", "position": 5, "name": "Miniature Beam Steam Engine", "url": "https://kenfilms.github.io/Miniature-Beam-Steam-Engine-CAD/" },
-          { "@type": "ListItem", "position": 6, "name": "R2D2 ROS", "url": "https://github.com/KenFilms/R2D2_ROS" }
+          { "@type": "ListItem", "position": 6, "name": "GitHub KPIs", "url": "https://github.com/KenFilms/Github_KPIs" },
+          { "@type": "ListItem", "position": 7, "name": "R2D2 ROS", "url": "https://github.com/KenFilms/R2D2_ROS" }
         ]
       }
     ]
@@ -171,6 +172,7 @@
     <a href="https://kenfilms.github.io/MagicPilot_Remote_Stick/" data-id="magicpilot-remote-stick">Remote Stick</a>
     <a href="https://kenfilms.github.io/MagicFocus/" data-id="magicfocus">MagicFocus</a>
     <a href="https://kenfilms.github.io/Miniature-Beam-Steam-Engine-CAD/" data-id="beam-steam-engine">Beam Steam Engine</a>
+    <a href="https://github.com/KenFilms/Github_KPIs" data-id="github-kpis" target="_blank" rel="noopener">GitHub KPIs</a>
     <a href="https://github.com/KenFilms/R2D2_ROS" data-id="r2d2-ros" target="_blank" rel="noopener">R2D2 ROS</a>
     <a href="https://github.com/KenFilms" data-id="github" target="_blank" rel="noopener">GitHub</a>
   </nav>
@@ -231,14 +233,21 @@
         url: 'https://kenfilms.github.io/MagicFocus/', cta: 'Visit project site →',
       },
       {
-        id: 'beam-steam-engine', title: 'Miniature Beam Steam Engine', wall: 'right', offset: -2.6,
+        id: 'beam-steam-engine', title: 'Miniature Beam Steam Engine', wall: 'right', offset: -3.4,
         image: 'images/projects/beam-steam-engine.jpg',
         desc: 'Free 3D CAD model of a miniature beam steam engine made in FreeCAD with the Assembly4 workbench, featured in an educational YouTube video.',
         tags: ['FreeCAD', 'Assembly4', 'Steam engine'],
         url: 'https://kenfilms.github.io/Miniature-Beam-Steam-Engine-CAD/', cta: 'Visit project site →',
       },
       {
-        id: 'r2d2-ros', title: 'R2D2 ROS', wip: true, wall: 'right', offset: 2.6,
+        id: 'github-kpis', title: 'GitHub KPIs', wall: 'right', offset: 0,
+        image: 'images/projects/github-kpis.jpg',
+        desc: 'GitHub forgets your traffic after 14 days. A self-hosted dashboard that keeps views, clones, release downloads, referrers, GitHub Pages visits and Google search terms for good, across all your repositories. Zero dependencies, no IP addresses logged.',
+        tags: ['Python', 'Dashboard', 'Self-hosted', 'GitHub API'],
+        url: 'https://github.com/KenFilms/Github_KPIs', cta: 'View on GitHub →',
+      },
+      {
+        id: 'r2d2-ros', title: 'R2D2 ROS', wip: true, wall: 'right', offset: 3.4,
         image: 'images/projects/r2d2-ros.jpg',
         desc: 'A 1:2 scale De Agostini R2D2 modified to work with ROS, with LiDAR-based SLAM, offline voice commands using Julius, and face recognition using a Full HD camera.',
         tags: ['ROS', 'LiDAR', 'SLAM', 'Robotics'],
