@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>KenFilms – Open-Source Camera, Filmmaking &amp; Engineering Projects</title>
-  <meta name="description" content="Walk through an interactive 3D gallery of open-source projects by Ken Friedl (KenFilms): Bluetooth remotes for the Blackmagic Pocket Cinema Camera 6K, ESP32 / M5Stack firmware, a FreeCAD beam steam engine, an R2D2 ROS robot and a self-hosted GitHub traffic dashboard.">
+  <meta name="description" content="Walk through an interactive 3D gallery of open-source projects by Ken Friedl (KenFilms): monitors and remotes for Blackmagic and Canon cameras, ESP32 / M5Stack firmware, a FreeCAD beam steam engine, an R2D2 ROS robot and a self-hosted GitHub traffic dashboard.">
   <meta name="author" content="Ken Friedl">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#2f3061">
@@ -12,7 +12,7 @@
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="KenFilms – Open-Source Projects">
-  <meta property="og:description" content="An interactive 3D gallery of Bluetooth camera remotes for the BMPCC6K, ESP32 / M5Stack firmware and engineering projects.">
+  <meta property="og:description" content="An interactive 3D gallery of monitors and remotes for Blackmagic and Canon cameras, ESP32 / M5Stack firmware and engineering projects.">
   <meta property="og:url" content="https://kenfilms.github.io/">
   <meta property="og:image" content="https://kenfilms.github.io/MagicPilot_Remote/images/social-preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -36,11 +36,12 @@
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "MagicPilot Remote", "url": "https://kenfilms.github.io/MagicPilot_Remote/" },
           { "@type": "ListItem", "position": 2, "name": "MagicPilot LIVE", "url": "https://kenfilms.github.io/MagicPilot_Live/" },
-          { "@type": "ListItem", "position": 3, "name": "MagicPilot Remote Stick", "url": "https://kenfilms.github.io/MagicPilot_Remote_Stick/" },
-          { "@type": "ListItem", "position": 4, "name": "MagicFocus", "url": "https://kenfilms.github.io/MagicFocus/" },
-          { "@type": "ListItem", "position": 5, "name": "Miniature Beam Steam Engine", "url": "https://kenfilms.github.io/Miniature-Beam-Steam-Engine-CAD/" },
-          { "@type": "ListItem", "position": 6, "name": "GitHub KPIs", "url": "https://github.com/KenFilms/Github_KPIs" },
-          { "@type": "ListItem", "position": 7, "name": "R2D2 ROS", "url": "https://github.com/KenFilms/R2D2_ROS" }
+          { "@type": "ListItem", "position": 3, "name": "MagicPilot LIVE R5 II", "url": "https://kenfilms.github.io/MagicPilot_Live_R5II/" },
+          { "@type": "ListItem", "position": 4, "name": "MagicPilot Remote Stick", "url": "https://kenfilms.github.io/MagicPilot_Remote_Stick/" },
+          { "@type": "ListItem", "position": 5, "name": "MagicFocus", "url": "https://kenfilms.github.io/MagicFocus/" },
+          { "@type": "ListItem", "position": 6, "name": "Miniature Beam Steam Engine", "url": "https://kenfilms.github.io/Miniature-Beam-Steam-Engine-CAD/" },
+          { "@type": "ListItem", "position": 7, "name": "GitHub KPIs", "url": "https://kenfilms.github.io/Github_KPIs/" },
+          { "@type": "ListItem", "position": 8, "name": "R2D2 ROS", "url": "https://github.com/KenFilms/R2D2_ROS" }
         ]
       }
     ]
@@ -169,10 +170,11 @@
   <nav class="chips" id="chips" aria-label="Projects">
     <a href="https://kenfilms.github.io/MagicPilot_Remote/" data-id="magicpilot-remote">MagicPilot Remote</a>
     <a href="https://kenfilms.github.io/MagicPilot_Live/" data-id="magicpilot-live">MagicPilot LIVE</a>
+    <a href="https://kenfilms.github.io/MagicPilot_Live_R5II/" data-id="magicpilot-live-r5ii">LIVE R5 II</a>
     <a href="https://kenfilms.github.io/MagicPilot_Remote_Stick/" data-id="magicpilot-remote-stick">Remote Stick</a>
     <a href="https://kenfilms.github.io/MagicFocus/" data-id="magicfocus">MagicFocus</a>
     <a href="https://kenfilms.github.io/Miniature-Beam-Steam-Engine-CAD/" data-id="beam-steam-engine">Beam Steam Engine</a>
-    <a href="https://github.com/KenFilms/Github_KPIs" data-id="github-kpis" target="_blank" rel="noopener">GitHub KPIs</a>
+    <a href="https://kenfilms.github.io/Github_KPIs/" data-id="github-kpis">GitHub KPIs</a>
     <a href="https://github.com/KenFilms/R2D2_ROS" data-id="r2d2-ros" target="_blank" rel="noopener">R2D2 ROS</a>
     <a href="https://github.com/KenFilms" data-id="github" target="_blank" rel="noopener">GitHub</a>
   </nav>
@@ -194,7 +196,7 @@
   <script type="module">
     import * as THREE from 'three';
 
-    const ROOM = { w: 14, d: 12, h: 5.6 };
+    const ROOM = { w: 17.6, d: 12, h: 5.6 };
     const EYE = 1.6;
     const FRAME_Y = 1.8;
     const START = { pos: new THREE.Vector3(0, EYE, 4.2), yaw: 0, pitch: -0.04 };
@@ -205,28 +207,35 @@
     // Each item is a framed picture on a wall. `offset` is metres to the right of the wall's centre (as seen by the viewer).
     const ITEMS = [
       {
-        id: 'magicpilot-remote', title: 'MagicPilot Remote', wall: 'back', offset: -5.1,
+        id: 'magicpilot-remote', title: 'MagicPilot Remote', wall: 'back', offset: -6.8,
         image: 'images/projects/magicpilot-remote.jpg',
         desc: 'Open-source Bluetooth touchscreen remote for the Blackmagic Pocket Cinema Camera 6K. ESP32 firmware for M5Stack Core2 / CoreS3: focus, ISO, shutter, white balance, iris, record and presets.',
         tags: ['ESP32', 'M5Stack', 'BLE', 'BMPCC6K'],
         url: 'https://kenfilms.github.io/MagicPilot_Remote/', cta: 'Visit project site →',
       },
       {
-        id: 'magicpilot-live', title: 'MagicPilot LIVE', wall: 'back', offset: -1.7,
+        id: 'magicpilot-live', title: 'MagicPilot LIVE', wall: 'back', offset: -3.4,
         image: 'images/projects/magicpilot-live.jpg',
         desc: "Wireless or wired monitor and Bluetooth remote for Blackmagic Pocket Cinema Cameras on the M5Stack Tab5: the live HDMI picture with the camera's settings over it, menu settings one tap away, presets, slate and focus. About $80 wired or $120 wireless.",
         tags: ['M5Stack Tab5', 'HDMI', 'BLE', 'BMPCC6K'],
         url: 'https://kenfilms.github.io/MagicPilot_Live/', cta: 'Visit project site →',
       },
       {
-        id: 'magicpilot-remote-stick', title: 'MagicPilot Remote Stick', wall: 'back', offset: 1.7,
+        id: 'magicpilot-live-r5ii', title: 'MagicPilot LIVE R5 II', wall: 'back', offset: 0,
+        image: 'images/projects/magicpilot-live-r5ii.jpg',
+        desc: "Wi-Fi monitor and touch remote for the Canon EOS R5 Mark II on the M5Stack Tab5: the camera's live view with its settings on top, over the camera's own Wi-Fi, menu settings one tap away, presets, focus, recording and clips. No phone, no cables, no Canon app.",
+        tags: ['M5Stack Tab5', 'Wi-Fi', 'Canon CCAPI', 'EOS R5 II'],
+        url: 'https://kenfilms.github.io/MagicPilot_Live_R5II/', cta: 'Visit project site →',
+      },
+      {
+        id: 'magicpilot-remote-stick', title: 'MagicPilot Remote Stick', wall: 'back', offset: 3.4,
         image: 'images/projects/magicpilot-remote-stick.jpg',
         desc: "A pocket-sized Bluetooth LE remote for Blackmagic Pocket Cinema Cameras on the original M5StickC or the M5Stack StickS3: the camera's live timecode and one-press REC/STOP. No phone, no app.",
         tags: ['M5StickC', 'StickS3', 'BLE', 'Timecode'],
         url: 'https://kenfilms.github.io/MagicPilot_Remote_Stick/', cta: 'Visit project site →',
       },
       {
-        id: 'magicfocus', title: 'MagicFocus', wall: 'back', offset: 5.1,
+        id: 'magicfocus', title: 'MagicFocus', wall: 'back', offset: 6.8,
         image: 'images/projects/magicfocus.jpg',
         desc: 'Open-source lidar autofocus for any lens with a focus gear: an M5Stack CoreS3 or Core2 reads a TFmini-S lidar and drives a Tilta Nucleus Nano II focus motor by radio, with five focus curves and no camera connection.',
         tags: ['Lidar', 'Autofocus', 'Tilta Nucleus', 'M5Stack'],
@@ -244,7 +253,7 @@
         image: 'images/projects/github-kpis.jpg',
         desc: 'GitHub forgets your traffic after 14 days. A self-hosted dashboard that keeps views, clones, release downloads, referrers, GitHub Pages visits and Google search terms for good, across all your repositories. Zero dependencies, no IP addresses logged.',
         tags: ['Python', 'Dashboard', 'Self-hosted', 'GitHub API'],
-        url: 'https://github.com/KenFilms/Github_KPIs', cta: 'View on GitHub →',
+        url: 'https://kenfilms.github.io/Github_KPIs/', cta: 'Visit project site →',
       },
       {
         id: 'r2d2-ros', title: 'R2D2 ROS', wip: true, wall: 'right', offset: 3.4,
@@ -539,7 +548,7 @@
 
     // Ceiling light panels
     const lightPanelMat = new THREE.MeshBasicMaterial({ color: 0xfff8ec });
-    for (const x of [-4.7, 4.7]) {
+    for (const x of [-ROOM.w / 3, ROOM.w / 3]) {
       for (const z of [-2, 2]) {
         const panel = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.5), lightPanelMat);
         panel.rotation.x = Math.PI / 2;
@@ -638,7 +647,8 @@
     sun.position.copy(sun.target.position).addScaledVector(sunDir, 16);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
-    Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 4, far: 30 });
+    const shadowR = Math.ceil(Math.hypot(ROOM.w, ROOM.d) / 2);
+    Object.assign(sun.shadow.camera, { left: -shadowR, right: shadowR, top: shadowR, bottom: -shadowR, near: 4, far: 30 });
     sun.shadow.bias = -0.0004;
     sun.shadow.normalBias = 0.02;
     scene.add(sun, sun.target);
